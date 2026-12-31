@@ -1,0 +1,182 @@
+[
+  {
+    "question": "How many records are there?",
+    "sql": "select count(*) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show net revenue",
+    "sql": "select round(sum(line_net),2) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show gross revenue",
+    "sql": "select round(sum(if(line_net>0,line_net,0)),2) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show total orders",
+    "sql": "select count(distinct if(is_return=0,invoice,null)) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show unique customers",
+    "sql": "select count(distinct if(is_return=0,customer_id,null)) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show average order value",
+    "sql": "select round(sum(line_net)/count(distinct if(is_return=0,invoice,null)),2) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show total units",
+    "sql": "select sum(quantity) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Show total returns",
+    "sql": "select sum(is_return) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the average price?",
+    "sql": "select avg(price) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the average quantity?",
+    "sql": "select avg(quantity) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the maximum price?",
+    "sql": "select max(price) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the maximum quantity?",
+    "sql": "select max(quantity) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the minimum price?",
+    "sql": "select min(price) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the minimum quantity?",
+    "sql": "select min(quantity) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the median price?",
+    "sql": "select median(price) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the median quantity?",
+    "sql": "select median(quantity) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the sum price?",
+    "sql": "select sum(price) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "What is the sum quantity?",
+    "sql": "select sum(quantity) from data",
+    "chart": "kpi"
+  },
+  {
+    "question": "Which products generate the most revenue?",
+    "sql": "select coalesce(description,'(Unknown)'),round(sum(line_net),2) from data  group by 1 order by 2 desc nulls last,1 limit 10",
+    "chart": "horizontal"
+  },
+  {
+    "question": "Show top 5 products by revenue",
+    "sql": "select coalesce(description,'(Unknown)'),round(sum(line_net),2) from data  group by 1 order by 2 desc nulls last,1 limit 5",
+    "chart": "horizontal"
+  },
+  {
+    "question": "Who are our top 10 customers?",
+    "sql": "select coalesce(customer_id,'(Unknown)'),round(sum(line_net),2) from data where customer_id is not null group by 1 order by 2 desc nulls last,1 limit 10",
+    "chart": "horizontal"
+  },
+  {
+    "question": "Top 20 customers",
+    "sql": "select coalesce(customer_id,'(Unknown)'),round(sum(line_net),2) from data where customer_id is not null group by 1 order by 2 desc nulls last,1 limit 20",
+    "chart": "horizontal"
+  },
+  {
+    "question": "Break down revenue by country",
+    "sql": "select coalesce(country,'(Unknown)'),round(sum(line_net),2) from data  group by 1 order by 2 desc nulls last,1 limit 10",
+    "chart": "donut"
+  },
+  {
+    "question": "Show top 6 countries by revenue",
+    "sql": "select coalesce(country,'(Unknown)'),round(sum(line_net),2) from data  group by 1 order by 2 desc nulls last,1 limit 6",
+    "chart": "donut"
+  },
+  {
+    "question": "Monthly net revenue",
+    "sql": "select date_trunc('month',invoicedate),round(sum(line_net),2) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Monthly gross revenue",
+    "sql": "select date_trunc('month',invoicedate),round(sum(if(line_net>0,line_net,0)),2) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Monthly total orders",
+    "sql": "select date_trunc('month',invoicedate),count(distinct if(is_return=0,invoice,null)) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Monthly unique customers",
+    "sql": "select date_trunc('month',invoicedate),count(distinct if(is_return=0,customer_id,null)) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Monthly average order value",
+    "sql": "select date_trunc('month',invoicedate),round(sum(line_net)/count(distinct if(is_return=0,invoice,null)),2) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Monthly total units",
+    "sql": "select date_trunc('month',invoicedate),sum(quantity) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Monthly total returns",
+    "sql": "select date_trunc('month',invoicedate),sum(is_return) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Show revenue by quarter",
+    "sql": "select date_trunc('quarter',invoicedate),round(sum(line_net),2) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Show revenue by year",
+    "sql": "select date_trunc('year',invoicedate),round(sum(line_net),2) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Show revenue by week",
+    "sql": "select date_trunc('week',invoicedate),round(sum(line_net),2) from data where invoicedate is not null group by 1 order by 1",
+    "chart": "area"
+  },
+  {
+    "question": "Repeat purchase rate",
+    "sql": "SELECT round(100.0 * sum(case when orders>=2 then 1 else 0 end)/count(*),2) from (select count(distinct invoice) as orders from data where customer_id is not null and is_return=0 group by customer_id)",
+    "chart": "kpi"
+  },
+  {
+    "question": "Why did revenue decrease last month?",
+    "sql": "select sum(line_net) filter(where month(invoicedate)=10),sum(line_net) filter(where month(invoicedate)=11) from data where year(invoicedate)=2011 and month(invoicedate) in (10,11)",
+    "chart": "kpi"
+  }
+]

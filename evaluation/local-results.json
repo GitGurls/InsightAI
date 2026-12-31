@@ -1,0 +1,339 @@
+{
+  "summary": {
+    "executed": 36,
+    "correct": 36,
+    "chart": 36,
+    "evidence": 36,
+    "tokens": 0,
+    "mode": "local",
+    "questions": 36,
+    "median_ms": 28.45,
+    "p95_ms": 57.88
+  },
+  "cases": [
+    {
+      "question": "How many records are there?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 25.69,
+      "tokens": 0
+    },
+    {
+      "question": "Show net revenue",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 15.39,
+      "tokens": 0
+    },
+    {
+      "question": "Show gross revenue",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 16.25,
+      "tokens": 0
+    },
+    {
+      "question": "Show total orders",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 21.48,
+      "tokens": 0
+    },
+    {
+      "question": "Show unique customers",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 29.11,
+      "tokens": 0
+    },
+    {
+      "question": "Show average order value",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 20.43,
+      "tokens": 0
+    },
+    {
+      "question": "Show total units",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 10.01,
+      "tokens": 0
+    },
+    {
+      "question": "Show total returns",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 9.67,
+      "tokens": 0
+    },
+    {
+      "question": "What is the average price?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 10.66,
+      "tokens": 0
+    },
+    {
+      "question": "What is the average quantity?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 11.11,
+      "tokens": 0
+    },
+    {
+      "question": "What is the maximum price?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 9.84,
+      "tokens": 0
+    },
+    {
+      "question": "What is the maximum quantity?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 10.2,
+      "tokens": 0
+    },
+    {
+      "question": "What is the minimum price?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 9.08,
+      "tokens": 0
+    },
+    {
+      "question": "What is the minimum quantity?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 9.8,
+      "tokens": 0
+    },
+    {
+      "question": "What is the median price?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 49.68,
+      "tokens": 0
+    },
+    {
+      "question": "What is the median quantity?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 27.8,
+      "tokens": 0
+    },
+    {
+      "question": "What is the sum price?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 10.79,
+      "tokens": 0
+    },
+    {
+      "question": "What is the sum quantity?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 9.94,
+      "tokens": 0
+    },
+    {
+      "question": "Which products generate the most revenue?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 52.47,
+      "tokens": 0
+    },
+    {
+      "question": "Show top 5 products by revenue",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 50.88,
+      "tokens": 0
+    },
+    {
+      "question": "Who are our top 10 customers?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 31.86,
+      "tokens": 0
+    },
+    {
+      "question": "Top 20 customers",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 34.65,
+      "tokens": 0
+    },
+    {
+      "question": "Break down revenue by country",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 15.44,
+      "tokens": 0
+    },
+    {
+      "question": "Show top 6 countries by revenue",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 15.52,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly net revenue",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 35.94,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly gross revenue",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 39.89,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly total orders",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 49.52,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly unique customers",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 60.8,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly average order value",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 56.91,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly total units",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 37.66,
+      "tokens": 0
+    },
+    {
+      "question": "Monthly total returns",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 39.97,
+      "tokens": 0
+    },
+    {
+      "question": "Show revenue by quarter",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 34.45,
+      "tokens": 0
+    },
+    {
+      "question": "Show revenue by year",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 32.54,
+      "tokens": 0
+    },
+    {
+      "question": "Show revenue by week",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 29.39,
+      "tokens": 0
+    },
+    {
+      "question": "Repeat purchase rate",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 38.46,
+      "tokens": 0
+    },
+    {
+      "question": "Why did revenue decrease last month?",
+      "executed": true,
+      "correct": true,
+      "chart": true,
+      "evidence": true,
+      "ms": 83.76,
+      "tokens": 0
+    }
+  ]
+}
