@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% load static %}{% block body %}
+<div id="shell" data-id="{{ ds.pk }}" data-guest="{{ guest|yesno:'1,0' }}">
+<aside>{% include 'logo.html' %}<button class="btn primary" id="new"><i data-lucide="plus"></i> New analysis</button>
+<nav id="nav"></nav>
+<div class="sidehead">Recent analyses</div><div id="recent">{% for c in history %}<button data-chat="{{ c.pk }}"><i data-lucide="message-square"></i><span>{{ c.title }}</span></button>{% endfor %}</div>
+<div class="bottom"><button data-go="settings"><i data-lucide="settings"></i>Settings</button>
+<a class="person" href="{% if guest %}/accounts/signup/{% else %}/accounts/profile/{% endif %}"><b class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</b><span>{% if guest %}Demo visitor{% else %}{{ user.first_name|default:user.username }}{% endif %}<small>{% if guest %}Create account{% else %}View profile{% endif %}</small></span></a></div></aside>
+<section class="work"><header><button class="icon mobile" id="menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+<strong class="workspace"><i data-lucide="panels-top-left"></i>{{ ws.name }}</strong><label class="source"><i data-lucide="database"></i><select id="source" aria-label="Active dataset">
+{% for s in sources %}{% if s.state == "ready" %}<option value="{{s.pk}}" {% if ds == s %}selected{% endif %}>{{s.name}}</option>{% endif %}{% endfor %}<option value="">Add dataset</option></select></label>
+<button class="icon" id="search" title="Search workspace"><i data-lucide="search"></i></button><button id="theme" class="icon" title="Toggle theme"><i data-lucide="moon"></i></button><button class="icon" id="bell" title="Notifications"><i data-lucide="bell"></i></button>
+<button id="user" class="avatar" title="Account">{{ user.first_name|default:user.username|slice:":1"|upper }}</button></header>
+<main id="content"></main></section></div>
+<template id="account"><div class="stack"><a href="/accounts/profile/">Edit profile and workspace</a>{% if guest %}<a href="/accounts/signup/">Create an account</a>{% endif %}<form action="/accounts/logout/" method="post">{% csrf_token %}<button class="btn">Log out</button></form></div></template>
+<template id="sources">{% for s in sources %}<div class="card row"><i data-lucide="database"></i><div class="grow"><strong>{{s.name}}</strong><small>{{s.source|upper}} · {{s.state}} {{s.error}}</small></div>{% if s.state == 'ready' %}<a class="btn" href="?data={{s.pk}}#datasets">Inspect</a>{% if s.original %}<a class="icon" href="/api/data/{{s.pk}}/?download=1" title="Download original"><i data-lucide="download"></i></a>{% endif %}{% endif %}<button class="icon" data-remove="{{s.pk}}" title="Remove"><i data-lucide="trash-2"></i></button></div>{% endfor %}</template>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+{{ profile|json_script:"profile" }}{{ ai|json_script:"enabled" }}
+<script src="{% static 'vendor/marked.js' %}"></script><script src="{% static 'vendor/purify.js' %}"></script><script src="{% static 'vendor/plotly.js' %}"></script>
+<script src="{% static 'charts.js' %}"></script><script src="{% static 'app.js' %}"></script>
+{% endblock %}

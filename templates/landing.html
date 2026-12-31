@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load static %}{% block body %}
+<link rel="stylesheet" href="{% static 'landing.css' %}">
+<div class="landing">
+<nav class="top wrap">{% include 'logo.html' %}
+<div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#sources">Data sources</a><a href="#faq">FAQ</a></div>
+<div class="row">{% if user.is_authenticated %}<a href="/app/" class="btn primary">Open workspace <i data-lucide="arrow-right"></i></a>{% else %}<a href="/accounts/login/" class="login">Log in</a><a href="/accounts/signup/" class="btn primary">Get Started <i data-lucide="arrow-right"></i></a>{% endif %}</div></nav>
+<form action="/demo/" method="post" id="demo">{% csrf_token %}</form>
+<div class="hero">
+<svg id="waves" viewBox="0 0 1440 725" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="headline">
+<div class="eyebrow"><i data-lucide="sparkles"></i> AI-powered business intelligence</div>
+<h1>Your Business Data.<br><span>Finally, Answers.</span></h1>
+<p>Upload a spreadsheet or connect your database. Ask questions in plain English and get instant insights, interactive charts and evidence-backed business reports.</p>
+<div class="cta"><button form="demo" class="btn primary"><i data-lucide="play"></i>Try Demo</button><a class="btn" href="{% if user.is_authenticated %}/app/{% else %}/accounts/signup/{% endif %}">Get Started <i data-lucide="arrow-right"></i></a></div>
+{% if unavailable %}<p class="danger">Demo data has not been imported yet. Run the import_demo command to enable it.</p>{% endif %}
+</div>
+<section class="stage wrap" aria-label="Interactive dashboard preview">
+<div class="preview">
+<div class="rail">{% include 'logo.html' %}
+<button form="demo" name="analyst" value="yes" class="btn primary"><i data-lucide="plus"></i>New analysis</button>
+<button class="on" id="reset"><i data-lucide="layout-grid"></i>Overview</button>
+<button form="demo" name="analyst" value="yes"><i data-lucide="sparkles"></i>AI Analyst</button>
+<a href="#sources"><i data-lucide="database"></i>Datasets</a>
+<button form="demo"><i data-lucide="panels-top-left"></i>Dashboards</button>
+<button form="demo" name="view" value="anomalies"><i data-lucide="scan-line"></i>Anomalies</button>
+<button form="demo" name="view" value="reports"><i data-lucide="files"></i>Reports</button>
+</div>
+<div class="screen">
+<div class="toolbar"><div class="row grow"><i data-lucide="panel-left"></i> <span class="crumb">Workspace</span><i class="crumb" data-lucide="chevron-right"></i> Overview</div><button class="btn" form="demo"><i data-lucide="database"></i>Online Retail II<i data-lucide="chevron-down"></i></button><button class="icon" title="Toggle theme" id="theme"><i data-lucide="moon"></i></button><button class="avatar" form="demo" title="Enter demo">D</button></div>
+<div class="dash">
+<div class="row mb-4"><h2 class="grow">Sales overview</h2><span class="live"><b></b> UCI retail data</span></div>
+{% if preview %}
+<div id="kpis"></div>
+<div class="charts"><div class="card"><div class="row"><h3 class="grow" id="plotTitle">Revenue trend</h3><select id="type" aria-label="Chart type"><option value="area">Area</option><option value="bar">Bar</option><option value="line">Line</option></select></div><div id="plot"></div></div><div class="card"><h3>Top markets</h3><div id="markets"></div></div></div>
+{% else %}<div class="empty card"><i data-lucide="database"></i><h2>Connect your first dataset</h2><a class="btn primary" href="/accounts/signup/">Get Started</a></div>{% endif %}
+</div></div></div></section></div>
+<div class="credit">Calculated from <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a> · Daqing Chen, UCI · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+<section id="features" class="wrap band"><h2>From spreadsheet to strategy</h2><div class="columns">
+<article><i data-lucide="messages-square"></i><h3>Ask in plain English</h3><p>Explore your data with a conversation. Follow up by country or switch to a chart.</p></article>
+<article><i data-lucide="chart-no-axes-combined"></i><h3>Investigate changes</h3><p>Compare complete periods, review unusual transactions and see which groups contributed most.</p></article>
+<article><i data-lucide="file-check-2"></i><h3>Verify the evidence</h3><p>Trace a number to its source query. Share the results as PDF, Excel or CSV.</p></article></div></section>
+<section id="how" class="wrap band"><h2>How it works</h2><div class="columns">
+<article id="sources"><strong>01</strong><h3>Connect your data</h3><p>Choose CSV, Excel (XLSX or XLS) or a read-only PostgreSQL snapshot.</p></article>
+<article><strong>02</strong><h3>Ask a question</h3><p>Which products generate the most revenue? Why did sales change last month?</p></article>
+<article><strong>03</strong><h3>Explore and share</h3><p>Review the evidence, filter charts, pin them to a dashboard and download a report.</p></article></div></section>
+<section class="wrap band" id="faq"><h2>Frequently asked questions</h2>
+<details><summary>Can I try it without signing up?</summary>Yes. Try Demo opens a personal session with the UCI Online Retail II dataset.</details>
+<details><summary>What does Gemini receive?</summary>When enabled, Gemini can receive the question, selected schema information and bounded aggregate results. Avoid personal data in questions and headers. The guest demo runs locally.</details>
+<details><summary>Can InsightAI change my database?</summary>The connector reads an approved table into an isolated snapshot. Analysis queries run on that snapshot.</details>
+<details><summary>Can I check the calculations?</summary>Expand the supporting data or SQL beneath a chart to inspect the query, parameters and method.</details>
+<button class="btn primary mt-7" form="demo">Try Demo <i data-lucide="arrow-right"></i></button></section>
+<footer class="wrap row">{% include "logo.html" %}<span class="grow"></span><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/accounts/login/">Log in</a></footer>
+</div>{{ preview|json_script:"preview" }}
+<script src="{% static 'vendor/plotly.js' %}" defer></script><script src="{% static 'charts.js' %}" defer></script><script src="{% static 'landing.js' %}" defer></script>
+{% endblock %}

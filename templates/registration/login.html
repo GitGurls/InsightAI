@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}<main class="auth"><section class="card">{% include "logo.html" %}
+<h1>{% if signup %}Create your account{% elif profile %}Your profile{% else %}{{ title|default:'Welcome back' }}{% endif %}</h1>
+{% if form %}<form method="post">{% csrf_token %}{{ form.as_p }}
+<button class="btn primary w-full">{% if signup %}Get started{% elif profile %}Save changes{% elif request.resolver_match.url_name == 'login' %}Log in{% else %}Continue{% endif %}</button></form>
+{% elif validlink == False %}This link has expired. Request another password reset.
+{% else %}{{ subtitle }} Check your email if you requested a reset link.{% endif %}
+<div class="flex justify-between gap-4 mt-5 text-sm">{% if profile %}<a href="/app/">Workspace</a><a href="{% url 'password_change' %}">Change password</a>
+{% elif request.resolver_match.url_name == 'login' %}<a href="{% url 'password_reset' %}">Forgot password?</a><a href="/accounts/signup/">Sign up</a>
+{% else %}<a href="{% url 'login' %}">Back to login</a><a href="/app/">Workspace</a>{% endif %}</div>
+</section></main>{% endblock %}

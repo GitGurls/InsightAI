@@ -1,0 +1,47 @@
+name: insightai-genai
+x-app: &app
+  build: .
+  image: insightai:local
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://insight:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/insightai
+    REDIS_URL: redis://redis:6379/0
+    DEBUG: "0"
+    HTTPS: ${HTTPS:-0}
+  volumes:
+    - warehouse:/srv/media
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: insightai
+      POSTGRES_USER: insight
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - metadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insight -d insightai"]
+      interval: 5s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 4s
+      retries: 10
+  web:
+    <<: *app
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8000"
+    command: ["sh","-c","python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 3 --timeout 150"]
+  worker:
+    <<: *app
+    command: ["celery","-A","config.celery:app","worker","--loglevel=INFO","--concurrency=1"]
+volumes:
+  metadata:
+  warehouse:
